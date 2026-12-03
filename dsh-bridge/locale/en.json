@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Fleet bridge",
+    "description": "Serves live agent state (running, waiting for approval, errors) over a read-only loopback HTTP/SSE endpoint for the desktop pet.",
+    "detail": "docs/DETAIL.md"
+  }
+}

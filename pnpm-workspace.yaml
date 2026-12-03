@@ -1,0 +1,9 @@
+# pnpm 10+/11 reads settings from here, not .npmrc.
+# Flat node_modules: the default symlinked layout fails on this machine with
+# "Maximum call stack size exceeded" while linking electron-builder's tree.
+nodeLinker: hoisted
+confirmModulesPurge: false
+# Keep the content-addressable store inside the workspace.
+storeDir: E:\zhuochong\.pnpm-store
+allowBuilds:
+  electron-winstaller: set this to true or false

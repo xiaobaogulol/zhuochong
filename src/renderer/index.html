@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self' http://127.0.0.1:17301"
+    />
+    <title>桌宠</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+    <!-- Screen-vision indicator. Visible only while the pet is allowed to look
+         at the screen; created/positioned by the renderer inside #stage so it
+         moves with the pet cell. -->
+    <div id="screen-eye" title="桌宠正在看屏幕（右键菜单可关闭）"></div>
+    <!-- Fleet readout: how many agents are working, and whether one is waiting
+         for an approval. Sits above the pet, never takes the mouse. -->
+    <div id="fleet" class="hidden">
+      <div id="fleet-bubble"></div>
+      <div id="fleet-badge"><span id="fleet-count">0</span></div>
+    </div>
+    <script src="../../assets/clips/manifest.js"></script>
+    <script src="pet/clips.js"></script>
+    <script src="pet/measure.js"></script>
+    <script src="pet/fleet.js"></script>
+    <script src="pet/fleet-view.js"></script>
+    <script src="pet/fleet-indicator.js"></script>
+    <script src="pet/pet.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

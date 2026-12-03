@@ -1,0 +1,7 @@
+- insert:
+    - id: fleet-bridge
+      name: dsh-fleet-bridge
+      config:
+        port: 17301
+        bind: 127.0.0.1
+        throttleMs: 200

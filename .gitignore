@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# local caches / build output
+.cache/
+.data/
+.tmp/
+dist/
+build/*.tmp
+
+# editor
+.vscode/
+.idea/
+*.log

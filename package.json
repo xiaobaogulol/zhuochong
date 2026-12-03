@@ -1,0 +1,72 @@
+{
+  "name": "zhuochong",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop pet - a small transparent always-on-top pet for Windows",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "dev": "node scripts/start.js --dev",
+    "dist": "electron-builder --win portable",
+    "dist:all": "electron-builder --win"
+  },
+  "author": "zhuochong",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/get": "^3.0.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.zhuochong.pet",
+    "productName": "ZhuochongPet",
+    "copyright": "MIT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "build/tray.png",
+      "build/tray-16.png",
+      "build/icon.png",
+      "package.json",
+      "!**/*.map",
+      "!**/*.md"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "electronDist": "node_modules/electron/dist",
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "zhuochong-${version}-${arch}.${ext}",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "zhuochong-${version}-portable.exe",
+      "requestExecutionLevel": "user"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "ZhuochongPet",
+      "artifactName": "zhuochong-${version}-setup.exe"
+    }
+  }
+}

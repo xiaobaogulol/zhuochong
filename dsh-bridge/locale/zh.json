@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "宠物状态桥",
+    "description": "把当前所有 Agent 的运行状态（在跑、等你确认、出错）通过只读的本机 HTTP/SSE 接口提供给桌面宠物。",
+    "detail": "docs/DETAIL.md"
+  }
+}

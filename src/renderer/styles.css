@@ -1,0 +1,168 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-app-region: no-drag;
+}
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  /* No clipping: a wide clip (fireworks, butterflies) overflows sideways into
+     the rest of this transparent window rather than being cut at the cell. */
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.clip {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 140ms linear;
+  pointer-events: none;
+}
+
+.clip.visible {
+  opacity: 1;
+}
+
+/* Screen-vision indicator: a small eye in the empty top-left corner of the
+   pet's cell. Shown only while the user has allowed the pet to look. */
+#screen-eye {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 15px;
+  height: 11px;
+  border-radius: 50% / 55%;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.4px solid rgba(52, 78, 102, 0.75);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+#screen-eye::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 2.6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #31556f;
+}
+
+#screen-eye.active {
+  opacity: 0.72;
+  transform: scale(1);
+}
+
+body.hovering {
+  cursor: grab;
+}
+
+body.hovering.grabbing {
+  cursor: grabbing;
+}
+
+/* ------------------------------------------------------------------ */
+/* fleet readout                                                        */
+/* ------------------------------------------------------------------ */
+
+#fleet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  /* Width is set to the pet's cell in JS: the readout must sit over the pet,
+     not at the edge of this (three-cells-wide) window. */
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  opacity: 0;
+}
+
+#fleet.visible {
+  opacity: 1;
+}
+
+#fleet.hidden {
+  opacity: 0;
+}
+
+/* Count of agents that are working right now. */
+#fleet-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: rgba(48, 46, 68, 0.88);
+  color: #eaf0ff;
+  font: 600 11px/17px "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transform: scale(0.9);
+  transition: background 160ms ease, transform 160ms ease;
+  /* Clickable: it opens the list of which agents are running. */
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#fleet-badge:hover {
+  transform: scale(1.08);
+}
+
+#fleet-badge.alert {
+  background: #e2483d;
+  transform: scale(1);
+}
+
+#fleet-badge.error {
+  background: #c9762a;
+}
+
+/* "Something is waiting for your approval" line.
+   The window is only one cell tall, so this sits beside the pet in the empty
+   horizontal space rather than above it (where it would be clipped). */
+#fleet-bubble {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  max-width: 168px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: rgba(252, 252, 255, 0.97);
+  border: 1px solid rgba(150, 158, 186, 0.85);
+  color: #34344a;
+  font: 600 11px/15px "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transform: translate(6px, -50%) scale(0.94);
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+#fleet-bubble.show {
+  opacity: 1;
+  transform: translate(6px, -50%) scale(1);
+}
+
